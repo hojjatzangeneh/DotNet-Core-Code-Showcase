@@ -5,3 +5,16 @@ net stop hns
 net start hns
 
 ENV ASPNETCORE_URLS=http://+:8080
+
+
+
+winget install yt-dlp.yt-dlp
+winget install Gyan.FFmpeg
+
+yt-dlp -f "bv*+ba/b" --merge-output-format mp4 "PLAYLIST_URL"
+
+with sub
+yt-dlp --write-subs --write-auto-subs --sub-langs "fa,en" --convert-subs srt -f "bv*+ba/b" --merge-output-format mp4 "PLAYLIST_URL"
+
+with sort 
+yt-dlp -o "%(playlist_index)03d - %(title)s.%(ext)s" -f "bv*+ba/b" --merge-output-format mp4 "PLAYLIST_URL"
